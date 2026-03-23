@@ -1,0 +1,1 @@
+export const categories = ["Alimentari", "Svago", "Varie"];

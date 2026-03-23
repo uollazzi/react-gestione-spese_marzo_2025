@@ -1,19 +1,41 @@
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { type Expense } from "./models/expense"
+import ExpenseList from "@/components/ExpenseList"
+import { ExpenseForm, type ExpenseFormData } from "@/components/ExpenseForm"
+import { Separator } from "./components/ui/separator"
+import ExpenseFilter from "./components/ExpenseFilter"
 
 export function App() {
+  const [expenses, setExpenses] = useState<Expense[]>([
+    {
+      id: 1,
+      category: "spesa",
+      amount: 12,
+      description: "Mele",
+    },
+    {
+      id: 2,
+      category: "bollette",
+      amount: 13.99,
+      description: "Spamflix",
+    },
+  ])
+
+  const deleteExpense = (id: number) => {
+    setExpenses(expenses.filter((e) => e.id != id))
+  }
+
+  const addExpense = (data: ExpenseFormData) => {
+    setExpenses([...expenses, { ...data, id: expenses.length + 1 }])
+  }
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="m-auto max-w-3xl p-4">
+      <ExpenseFilter onSelectCategory={(c) => console.log(c)} />
+      <Separator className="my-4" />
+      <ExpenseList expenses={expenses} onDelete={deleteExpense} />
+      <Separator className="my-4" />
+      <ExpenseForm onNewExpense={addExpense} />
     </div>
   )
 }
