@@ -15,21 +15,34 @@ interface Props {
 
 const ExpenseFilter = ({ onSelectCategory }: Props) => {
   return (
-    <Select onValueChange={onSelectCategory}>
-      <SelectTrigger className="w-45">
-        <SelectValue placeholder="Seleziona una categoria"></SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Categoria</SelectLabel>
-          {categories.map((c) => (
-            <SelectItem key={c} value={c}>
-              {c}
+    <>
+      {/* <select>
+        {categories.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select> */}
+
+      <Select onValueChange={onSelectCategory}>
+        <SelectTrigger className="w-45">
+          <SelectValue placeholder="Seleziona una categoria"></SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Categoria</SelectLabel>
+            <SelectItem key={"tutte"} value="tutte">
+              Tutte
             </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+            {categories.map((c) => (
+              <SelectItem key={c} value={c}>
+                {c}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </>
   )
 }
 
